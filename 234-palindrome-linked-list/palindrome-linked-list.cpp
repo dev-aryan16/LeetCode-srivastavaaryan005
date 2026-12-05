@@ -11,38 +11,36 @@
 class Solution {
 public:
     bool isPalindrome(ListNode* head) {
-if(head == nullptr || head->next == nullptr) {
-    return true;
-}
-
-
         ListNode* fast=head;
         ListNode* slow=head;
+
         while(fast!=nullptr && fast->next!=nullptr){
             fast=fast->next->next;
             slow=slow->next;
         }
-       ListNode* secondhalf = (fast == nullptr) ? slow : slow->next;
-        ListNode* prev = nullptr;
-ListNode* curr = secondhalf;
+        ListNode* temp=slow;
+        ListNode* prev=nullptr;
+        ListNode* front=slow;
+        while(temp!=nullptr){
+            front=temp->next;
+            temp->next=prev;
+            prev=temp;
+            temp=front;
+        }
+ListNode* first = head;
+ListNode* second = prev;
 
-while (curr != nullptr) {
-    ListNode* nextNode = curr->next;
-
-    curr->next = prev;
-
-    prev = curr;
-    curr = nextNode;
-}
-ListNode* first=head;
-// prev is the new head of the reversed list
-while(prev!=nullptr){
-    if(first->val != prev->val){
+while(second != nullptr){
+    if(first->val != second->val){
         return false;
     }
-    prev=prev->next;
-    first=first->next;
+
+    first = first->next;
+    second = second->next;
 }
+
 return true;
+
     }
+
 };
